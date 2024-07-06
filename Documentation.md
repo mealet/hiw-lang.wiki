@@ -76,13 +76,13 @@ For checking values, variables, result, and etc. you can use conditions with if/
 
 #### If construction usage:
 ```cpp
-if (condition) {
+if condition {
     // code
 };
 ```
 #### If/Else constructions usage:
 ```cpp
-if (condition) {
+if condition {
     // code
 } else {
     // code
@@ -93,7 +93,7 @@ You can also use expression, booleans and functions right in condition. **Exampl
 ```cpp
 // simple
 a = 0;
-if (a < 5) {
+if a < 5 {
     print("less");
 } else {
     print("bigger");
@@ -101,7 +101,7 @@ if (a < 5) {
 
 // with expression
 b = 2;
-if (b + 2 == 4) {
+if b + 2 == 4 {
     print("equals 4");
 };
 ```
@@ -112,7 +112,7 @@ Or test strings/arrays:
 a = "abc" // length is 3
 b = "abcd" // length is 4
 
-if (a < b) {
+if a < b {
     print("yes");
 else {
     print("no");
@@ -122,25 +122,26 @@ else {
 a = [1,2,3]; // length is 3
 b = [1,2]; // length is 2
 
-if (a > b) {
+if a > b {
     print("bigger");
 }; // Will print "bigger", because 'a' array's length is bigger
 
 // boolean
 a = true;
-if (a) {
+if a {
     print("is true");
 }; // Will print "is true" because a equals boolean true
 ```
 
-# Cycles
-List of avaible cycles in *hiw-lang*:
+# Iterators
+List of avaible iterators in *hiw-lang*:
 * WHILE
+* FOR
 
 ## While
 **Usage:**
 ```cpp
-while (condition) {
+while condition {
     // code
 };
 ```
@@ -149,12 +150,62 @@ while (condition) {
 ```cpp
 // Simple
 a = 0;
-while (a < 5) {
+while a < 5 {
     a = a + 1;
     print(a);
 };
 
 // You can use anything in conditions (variables, functions, boolean, etc.)
+```
+
+## For
+**Usage:**
+```cpp
+for varname in <ARRAY, STRING, NUMBER, VARIABLE> {
+    // code
+};
+```
+
+**Example:**
+```cpp
+// Using number
+for i in 5 {
+    print(i);
+};
+// Output:
+// 0
+// 1
+// 2
+// 3
+// 4
+
+// Using array
+for i in [1,5,3] {
+    print(i);
+};
+// Output:
+// 1,
+// 5,
+// 3
+
+// Using string
+for i in "hey" {
+    print(i);
+};
+// Output:
+// h
+// e
+// y
+
+// Using variable
+a = [1,2,3];
+for i in a {
+    print(a);
+};
+// Output:
+// 1
+// 2
+// 3
 ```
 
 # Slices
@@ -172,13 +223,46 @@ first = arr[0]; // 0 is first, because indexing in programming languages starts 
 print(first); // Will print "1"
 ```
 
+# Modules
+#### Modules - files with `.hiw` extension which contains functions and program to compile.
+##### Compiler modules is modules in executable path of hiw-compiler. You can open and edit it if you want.
+##### User modules is manually written `.hiw` files which can be in any dir.
+
+### `using` keyword
+**using** keyword imports modules by name. First priority takes _compiler modules_.
+_Usage:_
+```cpp
+using "path/to/file.hiw";
+```
+_Example_:
+```cpp
+// Importing std module or any others compiler modules
+using "std.hiw"
+
+// Importing module at the same path where you running program
+using "example.hiw";
+
+// Importing file in another directory
+using "path/to/file.hiw";
+```
+
 # Functions
 ## Built-in functions
 #### Built-in functions - is functions you can use just when you installed the language. It calls by typing function name, and arguments between parenthesises "()"
 
+For **std** functions you have to import this module:
+```cpp
+using "std.hiw";
+```
+
 List of built-in functions:
-* print(args) -- prints variable, or value to the console
-* input() -- takes input from user and returns it as a string
+* `print(args)` -- prints variable, or value to the console
+* `input()` -- takes input from user and returns it as a string
+<br/>**std:**
+* `range(start, end)` -- returns array of number from _start_ to _end_
+* `type(variable` **or** `variable.type()` -- returns string with type of variable
+* `to_int(<STR>)` **or** `<STR>.to_int` -- takes string as input and returns numbers as integer type
+* `to_str(<ARRAY, INT, BOOL>)` **or** `<ARRAY, INT, BOOL>.to_str()` -- takes variable's value and returns it as string
 
 Example:
 ```cpp
