@@ -259,7 +259,7 @@ List of built-in functions:
 * `print(args)` -- prints variable, or value to the console
 * `input()` -- takes input from user and returns it as a string
 <br/>**std:**
-* `range(start, end)` -- returns array of number from _start_ to _end_
+* `range(target)` -- returns array of number from 0 to _target_
 * `type(variable` **or** `variable.type()` -- returns string with type of variable
 * `to_int(<STR>)` **or** `<STR>.to_int` -- takes string as input and returns numbers as integer type
 * `to_str(<ARRAY, INT, BOOL>)` **or** `<ARRAY, INT, BOOL>.to_str()` -- takes variable's value and returns it as string
