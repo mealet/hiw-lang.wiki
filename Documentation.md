@@ -326,5 +326,3 @@ op!(PUSH, Hello World, PRINT); // Will print "Hello World"
 ```
 
 **TIP:** You can use `op!()` macro to create more customed functions.
-
-_02.07.2024 23:51_
